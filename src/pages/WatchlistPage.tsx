@@ -1,32 +1,18 @@
-import { useEffect, useState } from "react";
-import type { Movie } from "../types/movie";
-import { getMovies } from "../services/movieService";
+import { useEffect } from "react";
+import { useMovieStore } from "../store/movieStore";
 import MovieCard from "../components/MovieCard";
 
 export default function WatchlistPage() {
-  const [movies, setMovies] = useState<Movie[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const movies = useMovieStore((state) => state.movies);
+  const loading = useMovieStore((state) => state.loading);
+  const error = useMovieStore((state) => state.error);
+  const fetchMovies = useMovieStore((state) => state.fetchMovies);
 
   useEffect(() => {
-    async function loadMovies() {
-      try {
-        const data = await getMovies();
-
-        const watchlistMovies = data.filter(
-          (movie) => movie.status === "watchlist"
-        );
-
-        setMovies(watchlistMovies);
-      } catch {
-        setError("Unable to load your watchlist.");
-      } finally {
-        setLoading(false);
-      }
+    if (movies.length === 0) {
+      fetchMovies();
     }
-
-    loadMovies();
-  }, []);
+  }, [movies.length, fetchMovies]);
 
   if (loading) {
     return <p>Loading watchlist...</p>;
@@ -36,17 +22,21 @@ export default function WatchlistPage() {
     return <p>{error}</p>;
   }
 
+  const watchlistMovies = movies.filter(
+    (movie) => movie.status === "watchlist"
+  );
+
   return (
     <main>
       <h1>My Watchlist</h1>
 
-      <p>{movies.length} movies waiting to be watched</p>
+      <p>{watchlistMovies.length} movies waiting to be watched</p>
 
-      {movies.length === 0 ? (
+      {watchlistMovies.length === 0 ? (
         <p>Your watchlist is empty.</p>
       ) : (
         <div className="movie-grid">
-          {movies.map((movie) => (
+          {watchlistMovies.map((movie) => (
             <MovieCard key={movie.id} movie={movie} />
           ))}
         </div>

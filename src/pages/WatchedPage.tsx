@@ -1,33 +1,18 @@
-
-import { useEffect, useState } from "react";
-import type { Movie } from "../types/movie";
-import { getMovies } from "../services/movieService";
+import { useEffect } from "react";
+import { useMovieStore } from "../store/movieStore";
 import MovieCard from "../components/MovieCard";
 
 export default function WatchedPage() {
-  const [movies, setMovies] = useState<Movie[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const movies = useMovieStore((state) => state.movies);
+  const loading = useMovieStore((state) => state.loading);
+  const error = useMovieStore((state) => state.error);
+  const fetchMovies = useMovieStore((state) => state.fetchMovies);
 
   useEffect(() => {
-    async function loadMovies() {
-      try {
-        const data = await getMovies();
-
-        const watchedMovies = data.filter(
-          (movie) => movie.status === "watched"
-        );
-
-        setMovies(watchedMovies);
-      } catch {
-        setError("Unable to load watched movies.");
-      } finally {
-        setLoading(false);
-      }
+    if (movies.length === 0) {
+      fetchMovies();
     }
-
-    loadMovies();
-  }, []);
+  }, [movies.length, fetchMovies]);
 
   if (loading) {
     return <p>Loading watched movies...</p>;
@@ -37,17 +22,21 @@ export default function WatchedPage() {
     return <p>{error}</p>;
   }
 
+  const watchedMovies = movies.filter(
+    (movie) => movie.status === "watched"
+  );
+
   return (
     <main>
       <h1>Watched Movies</h1>
 
-      <p>{movies.length} movies watched</p>
+      <p>{watchedMovies.length} movies watched</p>
 
-      {movies.length === 0 ? (
+      {watchedMovies.length === 0 ? (
         <p>You haven't watched any movies yet.</p>
       ) : (
         <div className="movie-grid">
-          {movies.map((movie) => (
+          {watchedMovies.map((movie) => (
             <MovieCard key={movie.id} movie={movie} />
           ))}
         </div>

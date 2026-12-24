@@ -1,27 +1,18 @@
-import { useEffect, useState } from "react";
-import type { Movie } from "../types/movie";
-import { getMovies } from "../services/movieService";
+import { useEffect } from "react";
 import MovieCard from "../components/MovieCard";
+import { useMovieStore } from "../store/movieStore";
 
 export default function MoviesPage() {
-  const [movies, setMovies] = useState<Movie[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const movies = useMovieStore((state) => state.movies);
+  const loading = useMovieStore((state) => state.loading);
+  const error = useMovieStore((state) => state.error);
+  const fetchMovies = useMovieStore((state) => state.fetchMovies);
 
   useEffect(() => {
-    async function loadMovies() {
-      try {
-        const data = await getMovies();
-        setMovies(data);
-      } catch {
-        setError("Unable to load movies. Please try again.");
-      } finally {
-        setLoading(false);
-      }
+    if (movies.length === 0) {
+      fetchMovies();
     }
-
-    loadMovies();
-  }, []);
+  }, [movies.length, fetchMovies]);
 
   if (loading) {
     return <p>Loading movies...</p>;
@@ -41,11 +32,11 @@ export default function MoviesPage() {
 
       <p>{movies.length} movies in your collection</p>
 
-     <div className="movie-grid">
+      <div className="movie-grid">
         {movies.map((movie) => (
-            <MovieCard key={movie.id} movie={movie} />
+          <MovieCard key={movie.id} movie={movie} />
         ))}
-    </div>
+      </div>
     </main>
   );
 }

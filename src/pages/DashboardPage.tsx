@@ -1,30 +1,25 @@
-
-import { useEffect, useState } from "react";
-import type { Movie } from "../types/movie";
-import { getMovies } from "../services/movieService";
+import { useEffect } from "react";
+import { useMovieStore } from "../store/movieStore";
 import MovieCard from "../components/MovieCard";
 
 export default function DashboardPage() {
-  const [movies, setMovies] = useState<Movie[]>([]);
-  const [loading, setLoading] = useState(true);
+  const movies = useMovieStore((state) => state.movies);
+  const loading = useMovieStore((state) => state.loading);
+  const error = useMovieStore((state) => state.error);
+  const fetchMovies = useMovieStore((state) => state.fetchMovies);
 
   useEffect(() => {
-    async function loadMovies() {
-      try {
-        const data = await getMovies();
-        setMovies(data);
-      } catch (error) {
-        console.error("Failed to load movies", error);
-      } finally {
-        setLoading(false);
-      }
+    if (movies.length === 0) {
+      fetchMovies();
     }
-
-    loadMovies();
-  }, []);
+  }, [movies.length, fetchMovies]);
 
   if (loading) {
     return <p>Loading dashboard...</p>;
+  }
+
+  if (error) {
+    return <p>{error}</p>;
   }
 
   const watchlistCount = movies.filter(
@@ -82,3 +77,4 @@ export default function DashboardPage() {
     </main>
   );
 }
+

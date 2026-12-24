@@ -1,7 +1,7 @@
-
 import { useEffect, useState } from "react";
 import type { Movie } from "../types/movie";
 import { getMovies } from "../services/movieService";
+import MovieCard from "../components/MovieCard";
 
 export default function MoviesPage() {
   const [movies, setMovies] = useState<Movie[]>([]);
@@ -41,16 +41,11 @@ export default function MoviesPage() {
 
       <p>{movies.length} movies in your collection</p>
 
-      <div>
+     <div className="movie-grid">
         {movies.map((movie) => (
-          <article key={movie.id}>
-            <h2>{movie.title}</h2>
-            <p>{movie.releaseYear} · {movie.genre}</p>
-            <p>Director: {movie.director}</p>
-            <p>Status: {movie.status}</p>
-          </article>
+            <MovieCard key={movie.id} movie={movie} />
         ))}
-      </div>
+    </div>
     </main>
   );
 }

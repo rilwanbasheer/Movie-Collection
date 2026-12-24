@@ -4,6 +4,8 @@ import {BrowserRouter,Routes,Route,Navigate,} from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 import MoviesPage from "./pages/MoviesPage";
 import DashboardPage from "./pages/DashboardPage";
+import WatchlistPage from "./pages/WatchlistPage";
+import WatchedPage from "./pages/WatchedPage";
 
 function App() {
   return (
@@ -13,6 +15,8 @@ function App() {
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/movies" element={<MoviesPage />} />
+          <Route path="/watchlist" element={<WatchlistPage />} />
+          <Route path="/watched" element={<WatchedPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

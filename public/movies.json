@@ -1,0 +1,117 @@
+[
+  {
+    "id": "1",
+    "title": "Interstellar",
+    "genre": "Sci-Fi",
+    "releaseYear": 2014,
+    "director": "Christopher Nolan",
+    "posterUrl": "",
+    "overview": "A team of explorers travels through a wormhole in space to find a new home for humanity.",
+    "status": "watchlist",
+    "dateAdded": "2026-12-24"
+  },
+  {
+    "id": "2",
+    "title": "Inception",
+    "genre": "Sci-Fi",
+    "releaseYear": 2010,
+    "director": "Christopher Nolan",
+    "posterUrl": "",
+    "overview": "A skilled thief enters people's dreams to steal secrets.",
+    "status": "watched",
+    "rating": 5,
+    "dateAdded": "2026-12-24"
+  },
+  {
+    "id": "3",
+    "title": "The Dark Knight",
+    "genre": "Action",
+    "releaseYear": 2008,
+    "director": "Christopher Nolan",
+    "posterUrl": "",
+    "overview": "Batman faces a criminal mastermind known as the Joker.",
+    "status": "watched",
+    "rating": 5,
+    "dateAdded": "2026-12-24"
+  },
+  {
+    "id": "4",
+    "title": "Titanic",
+    "genre": "Romance",
+    "releaseYear": 1997,
+    "director": "James Cameron",
+    "posterUrl": "",
+    "overview": "A young couple falls in love aboard the ill-fated RMS Titanic.",
+    "status": "watchlist",
+    "dateAdded": "2026-12-24"
+  },
+  {
+    "id": "5",
+    "title": "Avatar",
+    "genre": "Fantasy",
+    "releaseYear": 2009,
+    "director": "James Cameron",
+    "posterUrl": "",
+    "overview": "A marine joins an expedition on the alien world of Pandora.",
+    "status": "watching",
+    "dateAdded": "2026-12-24"
+  },
+  {
+    "id": "6",
+    "title": "Joker",
+    "genre": "Drama",
+    "releaseYear": 2019,
+    "director": "Todd Phillips",
+    "posterUrl": "",
+    "overview": "A struggling comedian descends into a life of crime.",
+    "status": "watched",
+    "rating": 4,
+    "dateAdded": "2026-12-24"
+  },
+  {
+    "id": "7",
+    "title": "Parasite",
+    "genre": "Thriller",
+    "releaseYear": 2019,
+    "director": "Bong Joon-ho",
+    "posterUrl": "",
+    "overview": "A poor family becomes entangled with a wealthy household.",
+    "status": "watchlist",
+    "dateAdded": "2026-12-24"
+  },
+  {
+    "id": "8",
+    "title": "The Conjuring",
+    "genre": "Horror",
+    "releaseYear": 2013,
+    "director": "James Wan",
+    "posterUrl": "",
+    "overview": "Paranormal investigators help a family experiencing terrifying events.",
+    "status": "watched",
+    "rating": 4,
+    "dateAdded": "2026-12-24"
+  },
+  {
+    "id": "9",
+    "title": "La La Land",
+    "genre": "Musical",
+    "releaseYear": 2016,
+    "director": "Damien Chazelle",
+    "posterUrl": "",
+    "overview": "A musician and an aspiring actress pursue their dreams in Los Angeles.",
+    "status": "watchlist",
+    "dateAdded": "2026-12-24"
+  },
+  {
+    "id": "10",
+    "title": "Avengers: Endgame",
+    "genre": "Action",
+    "releaseYear": 2019,
+    "director": "Anthony and Joe Russo",
+    "posterUrl": "",
+    "overview": "The Avengers attempt to undo the devastation caused by Thanos.",
+    "status": "watched",
+    "rating": 5,
+    "dateAdded": "2026-12-24"
+  }
+]

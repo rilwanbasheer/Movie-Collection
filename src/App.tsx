@@ -6,6 +6,7 @@ import MoviesPage from "./pages/MoviesPage";
 import DashboardPage from "./pages/DashboardPage";
 import WatchlistPage from "./pages/WatchlistPage";
 import WatchedPage from "./pages/WatchedPage";
+import AddMoviePage from "./pages/AddMoviePage";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/movies" element={<MoviesPage />} />
+          <Route path="/movies/new" element={<AddMoviePage />} />
           <Route path="/watchlist" element={<WatchlistPage />} />
           <Route path="/watched" element={<WatchedPage />} />
         </Route>

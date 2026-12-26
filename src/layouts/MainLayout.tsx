@@ -11,6 +11,7 @@ export default function MainLayout() {
         <nav className="sidebar-nav">
           <NavLink to="/dashboard">Dashboard</NavLink>
           <NavLink to="/movies">My Collection</NavLink>
+          <NavLink to="/movies/new">Add Movie</NavLink>
           <NavLink to="/watchlist">Watchlist</NavLink>
           <NavLink to="/watched">Watched Movies</NavLink>
         </nav>

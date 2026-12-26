@@ -7,6 +7,13 @@ export default function WatchedPage() {
   const loading = useMovieStore((state) => state.loading);
   const error = useMovieStore((state) => state.error);
   const fetchMovies = useMovieStore((state) => state.fetchMovies);
+  const initialized = useMovieStore((state) => state.initialized);
+
+  useEffect(() => {
+    if (!initialized) {
+        fetchMovies();
+    }
+  }, [initialized, fetchMovies]);
 
   useEffect(() => {
     if (movies.length === 0) {

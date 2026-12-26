@@ -6,23 +6,41 @@ interface MovieState {
   movies: Movie[];
   loading: boolean;
   error: string;
+  initialized: boolean;
   fetchMovies: () => Promise<void>;
   addMovie: (movie: Movie) => void;
   updateMovie: (updatedMovie: Movie) => void;
   deleteMovie: (id: string) => void;
 }
 
-export const useMovieStore = create<MovieState>((set) => ({
+const STORAGE_KEY = "movie-collection";
+
+export const useMovieStore = create<MovieState>((set, get) => ({
   movies: [],
   loading: false,
   error: "",
+  initialized: false,
 
   fetchMovies: async () => {
     set({ loading: true, error: "" });
 
     try {
+      const savedMovies = localStorage.getItem(STORAGE_KEY);
+
+      if (savedMovies) {
+        const movies: Movie[] = JSON.parse(savedMovies);
+
+        if (Array.isArray(movies)) {
+          set({ movies, initialized: true });
+          return;
+        }
+      }
+
       const movies = await getMovies();
-      set({ movies });
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
+
+      set({ movies, initialized: true });
     } catch {
       set({ error: "Unable to load movies." });
     } finally {
@@ -30,20 +48,26 @@ export const useMovieStore = create<MovieState>((set) => ({
     }
   },
 
-  addMovie: (movie) =>
-    set((state) => ({
-      movies: [...state.movies, movie],
-    })),
+  addMovie: (movie) => {
+    const movies = [...get().movies, movie];
 
-  updateMovie: (updatedMovie) =>
-    set((state) => ({
-      movies: state.movies.map((movie) =>
-        movie.id === updatedMovie.id ? updatedMovie : movie
-      ),
-    })),
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
+    set({ movies });
+  },
 
-  deleteMovie: (id) =>
-    set((state) => ({
-      movies: state.movies.filter((movie) => movie.id !== id),
-    })),
+  updateMovie: (updatedMovie) => {
+    const movies = get().movies.map((movie) =>
+      movie.id === updatedMovie.id ? updatedMovie : movie
+    );
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
+    set({ movies });
+  },
+
+  deleteMovie: (id) => {
+    const movies = get().movies.filter((movie) => movie.id !== id);
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
+    set({ movies });
+  },
 }));

@@ -11,6 +11,7 @@ export default function EditMoviePage() {
   const updateMovie = useMovieStore((state) => state.updateMovie);
   const fetchMovies = useMovieStore((state) => state.fetchMovies);
   const loading = useMovieStore((state) => state.loading);
+  const initialized = useMovieStore((state) => state.initialized);
 
   const movie = movies.find((item) => item.id === id);
 
@@ -23,10 +24,10 @@ export default function EditMoviePage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (movies.length === 0) {
+    if (!initialized) {
       fetchMovies();
     }
-  }, [movies.length, fetchMovies]);
+  }, [initialized, fetchMovies]);
 
   useEffect(() => {
     if (movie) {
@@ -43,12 +44,16 @@ export default function EditMoviePage() {
     return <p>Loading movie...</p>;
   }
 
-  if (!movie) {
+  if (initialized && !movie) {
     return <p>Movie not found.</p>;
   }
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (!movie) {
+      return;
+    }
 
     const year = Number(releaseYear);
     const currentYear = new Date().getFullYear();
@@ -85,7 +90,7 @@ export default function EditMoviePage() {
   return (
     <main>
       <h1>Edit Movie</h1>
-      <p>Update the details of {movie.title}.</p>
+      <p>Update the details of {movie?.title}.</p>
 
       <form onSubmit={handleSubmit} className="movie-form">
         <label htmlFor="title">Movie Title *</label>

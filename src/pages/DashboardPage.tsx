@@ -7,13 +7,13 @@ export default function DashboardPage() {
   const loading = useMovieStore((state) => state.loading);
   const error = useMovieStore((state) => state.error);
   const fetchMovies = useMovieStore((state) => state.fetchMovies);
+  const initialized = useMovieStore((state) => state.initialized);
 
   useEffect(() => {
-    if (movies.length === 0) {
-      fetchMovies();
+    if (!initialized) {
+        fetchMovies();
     }
-  }, [movies.length, fetchMovies]);
-
+  }, [initialized, fetchMovies]);
   if (loading) {
     return <p>Loading dashboard...</p>;
   }

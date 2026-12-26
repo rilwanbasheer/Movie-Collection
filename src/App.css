@@ -358,3 +358,100 @@ main {
   font-size: 13px;
 }
 
+/* Movie Actions */
+
+.movie-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.edit-button,
+.delete-button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.edit-button {
+  background: #302b45;
+  color: #c4b5fd;
+}
+
+.edit-button:hover {
+  background: #40365c;
+}
+
+.delete-button {
+  background: #7f1d35;
+  color: #fecdd3;
+}
+
+.delete-button:hover {
+  background: #9f1239;
+}
+
+/* Confirmation Dialog */
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.confirm-dialog {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  background: #1c1c24;
+  border: 1px solid #30303a;
+  border-radius: 14px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.confirm-dialog h2 {
+  margin-top: 0;
+  color: #f5f3ff;
+}
+
+.confirm-dialog p {
+  color: #aaa6b8;
+  line-height: 1.6;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.dialog-actions button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-button {
+  background: #302b45;
+  color: #c4b5fd;
+}
+
+.cancel-button:hover {
+  background: #40365c;
+}
+

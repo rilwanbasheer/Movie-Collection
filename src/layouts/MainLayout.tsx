@@ -1,10 +1,21 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useAuthStore } from "../store/authStore";
 
 export default function MainLayout() {
+  const navigate = useNavigate();
+  const logout = useAuthStore((state) => state.logout);
+
+  function handleLogout() {
+    logout();
+    navigate("/login");
+  }
+
   return (
     <div className="app-layout">
       <aside className="sidebar">
-        <h2 className="app-logo">MOVIE<span>BOX</span></h2>
+        <h2 className="app-logo">
+          MOVIE<span>BOX</span>
+        </h2>
 
         <p className="sidebar-label">MENU</p>
 
@@ -18,6 +29,13 @@ export default function MainLayout() {
 
         <div className="sidebar-bottom">
           <p>Your personal movie space.</p>
+
+          <button
+            onClick={handleLogout}
+            className="logout-button"
+          >
+            Logout
+          </button>
         </div>
       </aside>
 

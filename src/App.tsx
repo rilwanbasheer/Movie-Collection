@@ -11,6 +11,7 @@ import WatchlistPage from "./pages/WatchlistPage";
 import WatchedPage from "./pages/WatchedPage";
 import AddMoviePage from "./pages/AddMoviePage";
 import EditMoviePage from "./pages/EditMoviePage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
             <Route path="/watchlist" element={<WatchlistPage />} />
             <Route path="/watched" element={<WatchedPage />} />
           </Route>
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </HashRouter>

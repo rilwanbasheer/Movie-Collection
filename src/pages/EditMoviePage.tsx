@@ -3,57 +3,24 @@ import { useNavigate, useParams } from "react-router-dom";
 import type { Movie, MovieStatus } from "../types/movie";
 import { useMovieStore } from "../store/movieStore";
 
-export default function EditMoviePage() {
-  const { id } = useParams();
+interface EditMovieFormProps {
+  movie: Movie;
+}
+
+function EditMovieForm({ movie }: EditMovieFormProps) {
   const navigate = useNavigate();
-
-  const movies = useMovieStore((state) => state.movies);
   const updateMovie = useMovieStore((state) => state.updateMovie);
-  const fetchMovies = useMovieStore((state) => state.fetchMovies);
-  const loading = useMovieStore((state) => state.loading);
-  const initialized = useMovieStore((state) => state.initialized);
 
-  const movie = movies.find((item) => item.id === id);
-
-  const [title, setTitle] = useState("");
-  const [genre, setGenre] = useState("");
-  const [releaseYear, setReleaseYear] = useState("");
-  const [director, setDirector] = useState("");
-  const [overview, setOverview] = useState("");
-  const [status, setStatus] = useState<MovieStatus>("watchlist");
+  const [title, setTitle] = useState(movie.title);
+  const [genre, setGenre] = useState(movie.genre);
+  const [releaseYear, setReleaseYear] = useState(String(movie.releaseYear));
+  const [director, setDirector] = useState(movie.director);
+  const [overview, setOverview] = useState(movie.overview);
+  const [status, setStatus] = useState<MovieStatus>(movie.status);
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    if (!initialized) {
-      fetchMovies();
-    }
-  }, [initialized, fetchMovies]);
-
-  useEffect(() => {
-    if (movie) {
-      setTitle(movie.title);
-      setGenre(movie.genre);
-      setReleaseYear(String(movie.releaseYear));
-      setDirector(movie.director);
-      setOverview(movie.overview);
-      setStatus(movie.status);
-    }
-  }, [movie]);
-
-  if (loading) {
-    return <p>Loading movie...</p>;
-  }
-
-  if (initialized && !movie) {
-    return <p>Movie not found.</p>;
-  }
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
-    if (!movie) {
-      return;
-    }
 
     const year = Number(releaseYear);
     const currentYear = new Date().getFullYear();
@@ -90,7 +57,7 @@ export default function EditMoviePage() {
   return (
     <main>
       <h1>Edit Movie</h1>
-      <p>Update the details of {movie?.title}.</p>
+      <p>Update the details of {movie.title}.</p>
 
       <form onSubmit={handleSubmit} className="movie-form">
         <label htmlFor="title">Movie Title *</label>
@@ -148,4 +115,35 @@ export default function EditMoviePage() {
       </form>
     </main>
   );
+}
+
+export default function EditMoviePage() {
+  const { id } = useParams();
+
+  const movies = useMovieStore((state) => state.movies);
+  const fetchMovies = useMovieStore((state) => state.fetchMovies);
+  const loading = useMovieStore((state) => state.loading);
+  const initialized = useMovieStore((state) => state.initialized);
+
+  const movie = movies.find((item) => item.id === id);
+
+  useEffect(() => {
+    if (!initialized) {
+      fetchMovies();
+    }
+  }, [initialized, fetchMovies]);
+
+  if (loading) {
+    return <p>Loading movie...</p>;
+  }
+
+  if (initialized && !movie) {
+    return <p>Movie not found.</p>;
+  }
+
+  if (!movie) {
+    return <p>Loading movie...</p>;
+  }
+
+  return <EditMovieForm key={movie.id} movie={movie} />;
 }

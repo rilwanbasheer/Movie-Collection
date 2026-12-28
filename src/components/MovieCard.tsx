@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import type { Movie } from "../types/movie";
@@ -10,7 +11,9 @@ interface MovieCardProps {
 
 export default function MovieCard({ movie }: MovieCardProps) {
   const deleteMovie = useMovieStore((state) => state.deleteMovie);
+
   const [showDialog, setShowDialog] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
   function handleDelete() {
     deleteMovie(movie.id);
@@ -21,7 +24,16 @@ export default function MovieCard({ movie }: MovieCardProps) {
     <>
       <article className="movie-card">
         <div className="movie-poster">
-          <span>{movie.title.charAt(0)}</span>
+          {movie.posterUrl && !imageError ? (
+            <img
+              src={movie.posterUrl}
+              alt={`${movie.title} poster`}
+              className="movie-poster-image"
+              onError={() => setImageError(true)}
+            />
+          ) : (
+            <span>{movie.title.charAt(0)}</span>
+          )}
         </div>
 
         <div className="movie-info">

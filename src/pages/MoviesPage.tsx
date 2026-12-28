@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import MovieCard from "../components/MovieCard";
 import { useMovieStore } from "../store/movieStore";
+import LoadingSpinner from "../components/LoadingSpinner";
+import EmptyState from "../components/EmptyState";
 
 export default function MoviesPage() {
   const movies = useMovieStore((state) => state.movies);
@@ -8,15 +10,15 @@ export default function MoviesPage() {
   const error = useMovieStore((state) => state.error);
   const fetchMovies = useMovieStore((state) => state.fetchMovies);
   const initialized = useMovieStore((state) => state.initialized);
-  
+
   useEffect(() => {
     if (!initialized) {
-        fetchMovies();
+      fetchMovies();
     }
   }, [initialized, fetchMovies]);
 
   if (loading) {
-    return <p>Loading movies...</p>;
+    return <LoadingSpinner message="Loading movies..." />;
   }
 
   if (error) {
@@ -24,13 +26,17 @@ export default function MoviesPage() {
   }
 
   if (movies.length === 0) {
-    return <p>No movies found.</p>;
+    return (
+      <EmptyState
+        title="Your collection is empty"
+        message="Add your first movie to get started."
+      />
+    );
   }
 
   return (
     <main>
       <h1>My Movie Collection</h1>
-
       <p>{movies.length} movies in your collection</p>
 
       <div className="movie-grid">

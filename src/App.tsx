@@ -1,5 +1,5 @@
 import "./App.css";
-import {BrowserRouter,Routes,Route,Navigate,} from "react-router-dom";
+import {HashRouter,Routes,Route,Navigate,} from "react-router-dom";
 
 import MainLayout from "./layouts/MainLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -14,7 +14,7 @@ import EditMoviePage from "./pages/EditMoviePage";
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         <Route path="/login" element={<LoginPage />} />
 
@@ -30,7 +30,7 @@ function App() {
           </Route>
         </Route>
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 

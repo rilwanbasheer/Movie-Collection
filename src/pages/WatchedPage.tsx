@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useMovieStore } from "../store/movieStore";
 import MovieCard from "../components/MovieCard";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 export default function WatchedPage() {
   const movies = useMovieStore((state) => state.movies);
@@ -22,7 +23,7 @@ export default function WatchedPage() {
   }, [movies.length, fetchMovies]);
 
   if (loading) {
-    return <p>Loading watched movies...</p>;
+    return <LoadingSpinner message="watched movies..." />;
   }
 
   if (error) {

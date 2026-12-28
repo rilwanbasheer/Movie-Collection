@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { useMovieStore } from "../store/movieStore";
 import MovieCard from "../components/MovieCard";
+import LoadingSpinner from "../components/LoadingSpinner";
+import ErrorMessage from "../components/ErrorMessage";
 
 export default function DashboardPage() {
   const movies = useMovieStore((state) => state.movies);
@@ -11,15 +13,21 @@ export default function DashboardPage() {
 
   useEffect(() => {
     if (!initialized) {
-        fetchMovies();
+      fetchMovies();
     }
   }, [initialized, fetchMovies]);
+
   if (loading) {
-    return <p>Loading dashboard...</p>;
+    return <LoadingSpinner message="Loading dashboard..." />;
   }
 
   if (error) {
-    return <p>{error}</p>;
+    return (
+      <ErrorMessage
+        message={error}
+        onRetry={fetchMovies}
+      />
+    );
   }
 
   const watchlistCount = movies.filter(
@@ -68,13 +76,16 @@ export default function DashboardPage() {
       <section className="recent-section">
         <h2>Recently Added</h2>
 
-        <div className="movie-grid">
-          {recentMovies.map((movie) => (
-            <MovieCard key={movie.id} movie={movie} />
-          ))}
-        </div>
+        {recentMovies.length === 0 ? (
+          <p>No movies have been added yet.</p>
+        ) : (
+          <div className="movie-grid">
+            {recentMovies.map((movie) => (
+              <MovieCard key={movie.id} movie={movie} />
+            ))}
+          </div>
+        )}
       </section>
     </main>
   );
 }
-

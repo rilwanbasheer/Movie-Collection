@@ -483,3 +483,31 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 
+/* Error Message */
+
+.error-message {
+  padding: 18px;
+  margin: 16px 0;
+  border: 1px solid #8d5360;
+  border-radius: 12px;
+  background: #251a20;
+  color: #f5dce2;
+}
+
+.error-message p {
+  margin: 0 0 12px;
+}
+
+.error-message button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #b69cff;
+  color: #17131f;
+  cursor: pointer;
+}
+
+.error-message button:hover {
+  opacity: 0.85;
+}
+

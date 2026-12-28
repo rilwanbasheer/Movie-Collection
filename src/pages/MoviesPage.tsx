@@ -3,6 +3,7 @@ import MovieCard from "../components/MovieCard";
 import { useMovieStore } from "../store/movieStore";
 import LoadingSpinner from "../components/LoadingSpinner";
 import EmptyState from "../components/EmptyState";
+import ErrorMessage from "../components/ErrorMessage";
 
 export default function MoviesPage() {
   const movies = useMovieStore((state) => state.movies);
@@ -22,7 +23,12 @@ export default function MoviesPage() {
   }
 
   if (error) {
-    return <p>{error}</p>;
+    return (
+      <ErrorMessage
+        message={error}
+        onRetry={fetchMovies}
+      />
+    );
   }
 
   if (movies.length === 0) {

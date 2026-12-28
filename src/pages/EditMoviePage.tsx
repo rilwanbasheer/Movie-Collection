@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import type { Movie, MovieStatus } from "../types/movie";
 import { useMovieStore } from "../store/movieStore";
+import LoadingSpinner from "../components/LoadingSpinner";
+import ErrorMessage from "../components/ErrorMessage";
 
 interface EditMovieFormProps {
   movie: Movie;
@@ -21,6 +23,7 @@ function EditMovieForm({ movie }: EditMovieFormProps) {
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setError("");
 
     const year = Number(releaseYear);
     const currentYear = new Date().getFullYear();
@@ -63,15 +66,21 @@ function EditMovieForm({ movie }: EditMovieFormProps) {
         <label htmlFor="title">Movie Title *</label>
         <input
           id="title"
+          type="text"
           value={title}
           onChange={(event) => setTitle(event.target.value)}
+          maxLength={100}
+          required
         />
 
         <label htmlFor="genre">Genre *</label>
         <input
           id="genre"
+          type="text"
           value={genre}
           onChange={(event) => setGenre(event.target.value)}
+          maxLength={50}
+          required
         />
 
         <label htmlFor="releaseYear">Release Year *</label>
@@ -80,13 +89,20 @@ function EditMovieForm({ movie }: EditMovieFormProps) {
           type="number"
           value={releaseYear}
           onChange={(event) => setReleaseYear(event.target.value)}
+          min="1888"
+          max={new Date().getFullYear()}
+          step="1"
+          required
         />
 
         <label htmlFor="director">Director *</label>
         <input
           id="director"
+          type="text"
           value={director}
           onChange={(event) => setDirector(event.target.value)}
+          maxLength={100}
+          required
         />
 
         <label htmlFor="overview">Overview</label>
@@ -94,6 +110,7 @@ function EditMovieForm({ movie }: EditMovieFormProps) {
           id="overview"
           value={overview}
           onChange={(event) => setOverview(event.target.value)}
+          maxLength={500}
         />
 
         <label htmlFor="status">Watch Status</label>
@@ -123,6 +140,7 @@ export default function EditMoviePage() {
   const movies = useMovieStore((state) => state.movies);
   const fetchMovies = useMovieStore((state) => state.fetchMovies);
   const loading = useMovieStore((state) => state.loading);
+  const error = useMovieStore((state) => state.error);
   const initialized = useMovieStore((state) => state.initialized);
 
   const movie = movies.find((item) => item.id === id);
@@ -134,15 +152,20 @@ export default function EditMoviePage() {
   }, [initialized, fetchMovies]);
 
   if (loading) {
-    return <p>Loading movie...</p>;
+    return <LoadingSpinner message="Loading movie..." />;
   }
 
-  if (initialized && !movie) {
-    return <p>Movie not found.</p>;
+  if (error) {
+    return (
+      <ErrorMessage
+        message={error}
+        onRetry={fetchMovies}
+      />
+    );
   }
 
   if (!movie) {
-    return <p>Loading movie...</p>;
+    return <p>Movie not found.</p>;
   }
 
   return <EditMovieForm key={movie.id} movie={movie} />;

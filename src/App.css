@@ -472,3 +472,14 @@ main {
   background: #9f1239;
 }
 
+/* Keyboard Accessibility */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #b69cff;
+  outline-offset: 3px;
+}
+

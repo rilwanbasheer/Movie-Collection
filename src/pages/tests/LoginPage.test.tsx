@@ -21,7 +21,7 @@ describe("LoginPage", () => {
       </MemoryRouter>
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Login" }));
+    fireEvent.submit(screen.getByRole("button", { name: "Login" }).closest("form")!);
 
     expect(
       screen.getByText("Please enter your username and password.")

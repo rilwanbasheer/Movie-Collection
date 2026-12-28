@@ -19,7 +19,7 @@ export default function MainLayout() {
 
         <p className="sidebar-label">MENU</p>
 
-        <nav className="sidebar-nav">
+        <nav className="sidebar-nav" aria-label="Main navigation">
           <NavLink to="/dashboard">Dashboard</NavLink>
           <NavLink to="/movies">My Collection</NavLink>
           <NavLink to="/movies/new">Add Movie</NavLink>
@@ -39,7 +39,7 @@ export default function MainLayout() {
         </div>
       </aside>
 
-      <main className="main-content">
+      <div className="main-content">
         <header className="topbar">
           <h1>Movie Collection</h1>
         </header>
@@ -47,7 +47,7 @@ export default function MainLayout() {
         <section className="page-content">
           <Outlet />
         </section>
-      </main>
+      </div>
     </div>
   );
 }

@@ -1,4 +1,3 @@
-
 interface ConfirmDialogProps {
   title: string;
   message: string;
@@ -16,20 +15,29 @@ export default function ConfirmDialog({
     <div className="dialog-overlay">
       <div
         className="confirm-dialog"
-        role="dialog"
+        role="alertdialog"
         aria-modal="true"
         aria-labelledby="dialog-title"
+        aria-describedby="dialog-message"
       >
         <h2 id="dialog-title">{title}</h2>
 
-        <p>{message}</p>
+        <p id="dialog-message">{message}</p>
 
         <div className="dialog-actions">
-          <button onClick={onCancel} className="cancel-button">
+          <button
+            type="button"
+            onClick={onCancel}
+            className="cancel-button"
+          >
             Cancel
           </button>
 
-          <button onClick={onConfirm} className="delete-button">
+          <button
+            type="button"
+            onClick={onConfirm}
+            className="delete-button"
+          >
             Delete
           </button>
         </div>

@@ -35,6 +35,8 @@ export default function LoginPage() {
           value={username}
           onChange={(event) => setUsername(event.target.value)}
           placeholder="Enter your username"
+          autoComplete="username"
+          required
         />
 
         <label htmlFor="password">Password</label>
@@ -44,6 +46,8 @@ export default function LoginPage() {
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           placeholder="Enter your password"
+          autoComplete="current-password"
+          required
         />
 
         {error && <p role="alert">{error}</p>}

@@ -5,6 +5,15 @@ import { useMovieStore } from "../store/movieStore";
 import LoadingSpinner from "../components/LoadingSpinner";
 import ErrorMessage from "../components/ErrorMessage";
 
+interface FormErrors {
+  title?: string;
+  genre?: string;
+  releaseYear?: string;
+  director?: string;
+}
+
+type FormField = keyof FormErrors;
+
 interface EditMovieFormProps {
   movie: Movie;
 }
@@ -19,27 +28,59 @@ function EditMovieForm({ movie }: EditMovieFormProps) {
   const [director, setDirector] = useState(movie.director);
   const [overview, setOverview] = useState(movie.overview);
   const [status, setStatus] = useState<MovieStatus>(movie.status);
-  const [error, setError] = useState("");
+
+  const [touched, setTouched] = useState<Partial<Record<FormField, boolean>>>({});
+  const [submitted, setSubmitted] = useState(false);
+
+  const currentYear = new Date().getFullYear();
+
+  function validateForm(): FormErrors {
+    const newErrors: FormErrors = {};
+    const year = Number(releaseYear);
+
+    if (!title.trim()) {
+      newErrors.title = "Movie title is required.";
+    } else if (title.trim().length < 2) {
+      newErrors.title = "Title must contain at least 2 characters.";
+    }
+
+    if (!genre.trim()) {
+      newErrors.genre = "Genre is required.";
+    }
+
+    if (!releaseYear.trim()) {
+      newErrors.releaseYear = "Release year is required.";
+    } else if (
+      !Number.isInteger(year) ||
+      year < 1888 ||
+      year > currentYear
+    ) {
+      newErrors.releaseYear =
+        `Enter a year between 1888 and ${currentYear}.`;
+    }
+
+    if (!director.trim()) {
+      newErrors.director = "Director is required.";
+    }
+
+    return newErrors;
+  }
+
+  const currentErrors = validateForm();
+
+  function shouldShowError(field: FormField) {
+    return Boolean(
+      (touched[field] || submitted) && currentErrors[field]
+    );
+  }
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError("");
+    setSubmitted(true);
 
-    const year = Number(releaseYear);
-    const currentYear = new Date().getFullYear();
+    const validationErrors = validateForm();
 
-    if (!title.trim() || !genre.trim() || !director.trim()) {
-      setError("Please fill in all required fields.");
-      return;
-    }
-
-    if (title.trim().length < 2) {
-      setError("Movie title must contain at least 2 characters.");
-      return;
-    }
-
-    if (!Number.isInteger(year) || year < 1888 || year > currentYear) {
-      setError("Please enter a valid release year.");
+    if (Object.keys(validationErrors).length > 0) {
       return;
     }
 
@@ -47,7 +88,7 @@ function EditMovieForm({ movie }: EditMovieFormProps) {
       ...movie,
       title: title.trim(),
       genre: genre.trim(),
-      releaseYear: year,
+      releaseYear: Number(releaseYear),
       director: director.trim(),
       overview: overview.trim(),
       status,
@@ -62,16 +103,26 @@ function EditMovieForm({ movie }: EditMovieFormProps) {
       <h1>Edit Movie</h1>
       <p>Update the details of {movie.title}.</p>
 
-      <form onSubmit={handleSubmit} className="movie-form">
+      <form onSubmit={handleSubmit} className="movie-form" noValidate>
         <label htmlFor="title">Movie Title *</label>
         <input
           id="title"
           type="text"
           value={title}
           onChange={(event) => setTitle(event.target.value)}
+          onBlur={() =>
+            setTouched((previous) => ({ ...previous, title: true }))
+          }
           maxLength={100}
           required
+          aria-invalid={shouldShowError("title")}
+          aria-describedby={shouldShowError("title") ? "title-error" : undefined}
         />
+        {shouldShowError("title") && (
+          <p id="title-error" role="alert">
+            {currentErrors.title}
+          </p>
+        )}
 
         <label htmlFor="genre">Genre *</label>
         <input
@@ -79,9 +130,19 @@ function EditMovieForm({ movie }: EditMovieFormProps) {
           type="text"
           value={genre}
           onChange={(event) => setGenre(event.target.value)}
+          onBlur={() =>
+            setTouched((previous) => ({ ...previous, genre: true }))
+          }
           maxLength={50}
           required
+          aria-invalid={shouldShowError("genre")}
+          aria-describedby={shouldShowError("genre") ? "genre-error" : undefined}
         />
+        {shouldShowError("genre") && (
+          <p id="genre-error" role="alert">
+            {currentErrors.genre}
+          </p>
+        )}
 
         <label htmlFor="releaseYear">Release Year *</label>
         <input
@@ -89,11 +150,23 @@ function EditMovieForm({ movie }: EditMovieFormProps) {
           type="number"
           value={releaseYear}
           onChange={(event) => setReleaseYear(event.target.value)}
+          onBlur={() =>
+            setTouched((previous) => ({ ...previous, releaseYear: true }))
+          }
           min="1888"
-          max={new Date().getFullYear()}
+          max={currentYear}
           step="1"
           required
+          aria-invalid={shouldShowError("releaseYear")}
+          aria-describedby={
+            shouldShowError("releaseYear") ? "releaseYear-error" : undefined
+          }
         />
+        {shouldShowError("releaseYear") && (
+          <p id="releaseYear-error" role="alert">
+            {currentErrors.releaseYear}
+          </p>
+        )}
 
         <label htmlFor="director">Director *</label>
         <input
@@ -101,9 +174,21 @@ function EditMovieForm({ movie }: EditMovieFormProps) {
           type="text"
           value={director}
           onChange={(event) => setDirector(event.target.value)}
+          onBlur={() =>
+            setTouched((previous) => ({ ...previous, director: true }))
+          }
           maxLength={100}
           required
+          aria-invalid={shouldShowError("director")}
+          aria-describedby={
+            shouldShowError("director") ? "director-error" : undefined
+          }
         />
+        {shouldShowError("director") && (
+          <p id="director-error" role="alert">
+            {currentErrors.director}
+          </p>
+        )}
 
         <label htmlFor="overview">Overview</label>
         <textarea
@@ -126,9 +211,9 @@ function EditMovieForm({ movie }: EditMovieFormProps) {
           <option value="watched">Watched</option>
         </select>
 
-        {error && <p role="alert">{error}</p>}
-
-        <button type="submit">Save Changes</button>
+        <button type="submit">
+          Save Changes
+        </button>
       </form>
     </main>
   );

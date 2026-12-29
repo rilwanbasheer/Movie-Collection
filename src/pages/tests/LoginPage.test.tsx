@@ -7,6 +7,7 @@ import { useAuthStore } from "../../store/authStore";
 describe("LoginPage", () => {
   beforeEach(() => {
     localStorage.clear();
+    sessionStorage.clear();
 
     useAuthStore.setState({
       isAuthenticated: false,
@@ -21,14 +22,16 @@ describe("LoginPage", () => {
       </MemoryRouter>
     );
 
-    fireEvent.submit(screen.getByRole("button", { name: "Login" }).closest("form")!);
+    fireEvent.submit(
+      screen.getByRole("button", { name: "Login" }).closest("form")!
+    );
 
     expect(
       screen.getByText("Please enter your username and password.")
     ).toBeInTheDocument();
   });
 
-  it("logs in and redirects to the dashboard with valid fields", () => {
+  it("logs in and redirects to the dashboard with valid fields", async () => {
     render(
       <MemoryRouter initialEntries={["/login"]}>
         <Routes>
@@ -39,19 +42,21 @@ describe("LoginPage", () => {
     );
 
     fireEvent.change(screen.getByLabelText("Username"), {
-      target: { value: "testuser" },
+      target: { value: "admin" },
     });
 
     fireEvent.change(screen.getByLabelText("Password"), {
-      target: { value: "password123" },
+      target: { value: "movie123" },
     });
 
     fireEvent.click(screen.getByRole("button", { name: "Login" }));
 
     expect(
-      screen.getByRole("heading", { name: "Dashboard Page" })
+      await screen.findByRole("heading", { name: "Dashboard Page" })
     ).toBeInTheDocument();
 
-    expect(localStorage.getItem("authToken")).not.toBeNull();
+    expect(useAuthStore.getState().isAuthenticated).toBe(true);
+    expect(useAuthStore.getState().token).not.toBeNull();
+    expect(sessionStorage.getItem("authToken")).not.toBeNull();
   });
 });

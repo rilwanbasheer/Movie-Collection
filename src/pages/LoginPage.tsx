@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
+import { loginUser } from "../services/authService";
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -9,17 +10,36 @@ export default function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(
+    event: React.FormEvent<HTMLFormElement>
+  ) {
     event.preventDefault();
+    setError("");
 
     if (!username.trim() || !password.trim()) {
       setError("Please enter your username and password.");
       return;
     }
 
-    login();
-    navigate("/dashboard");
+    setLoading(true);
+
+    try {
+      const result = await loginUser(username, password);
+
+      if (!result.success || !result.token) {
+        setError(result.message);
+        return;
+      }
+
+      login(result.token);
+      navigate("/dashboard");
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -27,6 +47,12 @@ export default function LoginPage() {
       <form onSubmit={handleSubmit} className="login-form">
         <h1>Welcome Back</h1>
         <p>Sign in to your Movie Collection.</p>
+
+        <p>
+          Demo username: <strong>admin</strong>
+          <br />
+          Demo password: <strong>movie123</strong>
+        </p>
 
         <label htmlFor="username">Username</label>
         <input
@@ -52,7 +78,9 @@ export default function LoginPage() {
 
         {error && <p role="alert">{error}</p>}
 
-        <button type="submit">Login</button>
+        <button type="submit" disabled={loading}>
+          {loading ? "Signing in..." : "Login"}
+        </button>
       </form>
     </main>
   );

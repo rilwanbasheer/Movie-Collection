@@ -3,19 +3,18 @@ import { create } from "zustand";
 interface AuthState {
   isAuthenticated: boolean;
   token: string | null;
-  login: () => void;
+  login: (token: string) => void;
   logout: () => void;
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
-  token: localStorage.getItem("authToken"),
+  token: window.sessionStorage.getItem("authToken"),
+  isAuthenticated: Boolean(
+    window.sessionStorage.getItem("authToken")
+  ),
 
-  isAuthenticated: Boolean(localStorage.getItem("authToken")),
-
-  login: () => {
-    const token = `movie-token-${Date.now()}`;
-
-    localStorage.setItem("authToken", token);
+  login: (token) => {
+    window.sessionStorage.setItem("authToken", token);
 
     set({
       token,
@@ -24,7 +23,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   },
 
   logout: () => {
-    localStorage.removeItem("authToken");
+    window.sessionStorage.removeItem("authToken");
 
     set({
       token: null,
